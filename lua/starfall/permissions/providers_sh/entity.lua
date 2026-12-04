@@ -10,12 +10,12 @@ local ENT_META,PLY_META = FindMetaTable("Entity"),FindMetaTable("Player")
 local Ent_GetNWEntity,Ent_GetTable,Ent_IsValid,Ent_SetNWEntity = ENT_META.GetNWEntity,ENT_META.GetTable,ENT_META.IsValid,ENT_META.SetNWEntity
 local Ply_IsSuperAdmin,Ply_SteamID64 = PLY_META.IsSuperAdmin,PLY_META.SteamID64
 
-local checkOwner, checkCanTool, checkCanPhysgun
+local checkOwner, checkCanTool, checkCanPhysgun, checkCanNoclip
 
 if CPPI then
 	function SF.Permissions.getOwner(ent)
 		return ent:CPPIGetOwner()
-	end
+	end			
 
 	if SERVER then
 		function checkOwner(instance, ent)
@@ -33,6 +33,10 @@ if CPPI then
 			if ent:CPPICanPhysgun(instance.player) then return true end
 			return false, "You can't physgun this entity"
 		end
+--[[		function checkCanNoclip(instance, ent)
+			if hook.Run("PlayerNoClip", instance.player) ~= false then return true end
+			return false, "You can't noclip at the moment"
+		end]]
 	else
 		function checkOwner(instance, ent)
 			if ent==instance.player or LocalPlayer()==instance.player then return true end
@@ -83,6 +87,7 @@ else
 
 			return false, "You can't physgun this entity"
 		end
+
 
 
 		local function PropOwn(ply,ent)
@@ -207,7 +212,7 @@ end
 SF.Permissions.registerProvider({
 	id = "entities",
 	name = "Entity Permissions",
-	settingsoptions = { "Owner Only", "Can Tool", "Can Physgun", "Anything" },
+	settingsoptions = { "Owner Only", "Can Tool", "Can Physgun", "Can Noclip (Non functional)", "Anything" },
 	defaultsetting = 2,
 	checks = {
 		function(instance, ent)
@@ -218,6 +223,9 @@ SF.Permissions.registerProvider({
 		end,
 		function(instance, ent)
 			return check(instance, ent, checkCanPhysgun)
+		end,
+		function(instance, ent)
+			return check(instance, ent, checkCanNoclip)
 		end,
 		"allow"
 	}
