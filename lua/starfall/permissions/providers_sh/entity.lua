@@ -13,8 +13,8 @@ local Ply_IsSuperAdmin,Ply_SteamID64 = PLY_META.IsSuperAdmin,PLY_META.SteamID64
 local checkOwner, checkCanTool, checkCanPhysgun, checkCanNoclip
 
 function checkCanNoclip(instance)
-	if not instance.player.build then return false, "You can't noclip at the moment" end
-	if hook.Run("PlayerNoClip", instance.player) == false then return false, "You can't noclip at the moment" end
+	if not instance.player.build then return false, "You need to be in build mode to use this function" end
+	-- if hook.Run("PlayerNoClip", instance.player) == false then return false, "You can't noclip at the moment" end
 	return true
 end
 

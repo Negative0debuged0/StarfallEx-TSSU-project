@@ -28,8 +28,13 @@ registerprivilege("entities.canTool", "CanTool", "Whether or not the user can us
 registerprivilege("entities.use", "Use", "Whether or not the user can use the entity", { entities = {} })
 registerprivilege("entities.getTable", "GetTable", "Allows the user to get an entity's table", { entities = {}, usergroups = { default = 1 } })
 registerprivilege("entities.preventTransmit","Prevent Transmit","Allows the user to hide an entity from any client", { entities = {}, usergroups = { default = 1 } })
-registerprivilege("entities.getMassCenter","Get Mass Center","Returns the local position of the entity's mass center", { entities = {}, usergroups = { default = 1 } })
-registerprivilege("entities.getMassCenterW","Get Mass Center","Returns the world position of the entity's mass center", { entities = {}, usergroups = { default = 1 } })
+registerprivilege("entities.getMassCenter","Get Mass Center","Returns the local position of the entity's mass center", { entities = {} })
+registerprivilege("entities.getMassCenterW","Get Mass Center","Returns the world position of the entity's mass center", { entities = {} })
+registerprivilege("entities.disablePhysgun","disable Physgun","Blocks an entity from being picked up by the physgun", { entities = {} })
+registerprivilege("entities.getEyePos","get Eye Position","Gets the entity's eye position", { entities = {} })
+registerprivilege("entities.getPos","get Position","Gets an entity's position", { entities = {} })
+registerprivilege("entities.obbCenter","get obb Center","Returns the local position of an entity's outer bounding box", { entities = {} })
+registerprivilege("entities.obbCenterW","get obb Center World","Returns the world position of an entity's outer bounding box", { entities = {} })
 
 local function table_find(tbl, val)
 	for i=1, #tbl do if tbl[i]==val then return i end end
